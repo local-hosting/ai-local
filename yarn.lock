@@ -224,6 +224,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@local-hosting/ai-local@workspace:."
   dependencies:
+    "@local-hosting/airframe": "portal:../airframe"
     "@local-hosting/composer": "portal:../composer"
     "@types/node": "npm:^22.13.10"
     tsx: "npm:^4.19.3"
@@ -232,6 +233,17 @@ __metadata:
     vitest: "npm:^5.1.1"
     zod: "npm:^3.24.2"
   languageName: unknown
+  linkType: soft
+
+"@local-hosting/airframe@portal:../airframe::locator=%40local-hosting%2Fai-local%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "@local-hosting/airframe@portal:../airframe::locator=%40local-hosting%2Fai-local%40workspace%3A."
+  peerDependencies:
+    "@local-hosting/airlink": 0.3.0
+  peerDependenciesMeta:
+    "@local-hosting/airlink":
+      optional: true
+  languageName: node
   linkType: soft
 
 "@local-hosting/composer@portal:../composer::locator=%40local-hosting%2Fai-local%40workspace%3A.":
