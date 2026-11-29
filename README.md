@@ -2,11 +2,9 @@
 
 **Repo:** [local-hosting/ai-local](https://github.com/local-hosting/ai-local)
 
-**Local AI** (basic layer): constrained **compose** (llama.cpp) and **map** (GLiNER), TypeScript-first, loopback-only. No geo required.
+**Local AI** (basic layer): constrained **compose** (llama.cpp) and **map** (GLiNER), TypeScript-first, loopback-only. Vendor-neutral local AI — consume via npm or loopback HTTP; domain apps build on top. See [adoption.md](docs/adoption.md).
 
-For place-grounded offline spatial pipelines, use **`@local-hosting/stack-runtime`**, which depends on this package.
-
-Elevation and vocab are upstream; this service accepts **IDs-only** elevated payloads.
+**Elevation:** vocab and event summaries are produced upstream; this service accepts **IDs-only** elevated payloads. See [elevate.md](docs/elevate.md).
 
 ## Ports (loopback)
 
@@ -31,9 +29,19 @@ Or individual scripts:
 ```bash
 yarn typecheck && yarn test && yarn start
 node services/gliner/app.py
-yarn eval
 ```
 
-See `docs/` for elevate wrap, wire trade, ratings, adapters, runtime boot, and [env.md](docs/env.md) (`LOCAL_AI_*` only).
+## Docs
 
-Depends on **`@local-hosting/composer`** (languages + codecs used internally). Graph: `stack-runtime → ai-local → composer → frames`. Import codecs from `@local-hosting/composer` (or `@local-hosting/frames`), not via this package’s barrel.
+| Doc | Topic |
+| --- | --- |
+| [adoption.md](docs/adoption.md) | HTTP / SDK / host tiers |
+| [http-api.md](docs/http-api.md) | Loopback routes |
+| [env.md](docs/env.md) | `LOCAL_AI_*` |
+| [elevate.md](docs/elevate.md) | IDs-only compose gate |
+| [compose-models.md](docs/compose-models.md) | `models/MANIFEST.json` |
+| [wire-trade.md](docs/wire-trade.md) | Fat vs thin pipe |
+| [runtime.md](docs/runtime.md) | Boot / llama / GLiNER |
+| [boundary.md](docs/boundary.md) | In scope vs consumer repos |
+
+Depends on **`@local-hosting/composer`** (languages + codecs used internally). Graph: `your-app → ai-local → composer → airframe`. Import codecs from `@local-hosting/composer` or **`@local-hosting/airframe`**, not via this package’s barrel.
