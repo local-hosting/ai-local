@@ -6,4 +6,4 @@ export {
   vocabularyToSymbolTable,
   resolveCodeById,
   resolveIdByCode,
-} from '@local-hosting/compose'
+} from '@local-hosting/composer'

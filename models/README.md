@@ -54,11 +54,11 @@ mv Qwen_Qwen3-0.6B-Q4_K_M.gguf qwen3-0.6b-instruct-q4_k_m.gguf
 
 After download, run `shasum -a 256` on each file and compare to `MANIFEST.json` when promoting a model from `candidate` to `active`.
 
-## Compose eval (`@local-hosting/spatial-ai`)
+## Compose eval
 
-Eval model list is **derived from this MANIFEST** (no duplicate GGUF table in spatial-ai). See [`spatial-ai/docs/resilience-geo-eval.md`](../../spatial-ai/docs/resilience-geo-eval.md). Subset a run:
+Eval model list is **derived from this MANIFEST** (no duplicate GGUF table elsewhere). Subset a run by model alias:
 
 ```bash
 LOCAL_AI_EVAL_COMPOSE_MODELS=qwen3-0.6b-instruct,qwen3-1.7b-instruct \
-  yarn workspace @local-hosting/spatial-ai eval:everyday-spatial:live
+  LOCAL_AI_EVAL_CORPUS=everyday-spatial yarn eval
 ```

@@ -6,4 +6,4 @@ export {
   idForCode,
   codesForIds,
   vocabularyToLabelPack,
-} from '@local-hosting/compose'
+} from '@local-hosting/composer'

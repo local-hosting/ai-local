@@ -2,7 +2,7 @@ import type { PackDeltaFrame, PackDeltaUpdate } from '../types/wire.js'
 
 /**
  * Host-specific pack announcement line (sync adapters).
- * Not part of `@local-hosting/compose` — keep host pack announce here.
+ * Not part of `@local-hosting/composer` — keep host pack announce here.
  *
  * `peer>>pack@version::seq::itemCount|itemId^k=v;…`
  */
