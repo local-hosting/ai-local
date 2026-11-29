@@ -21,24 +21,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: stack/local-ai-
+          path: stack/ai-local
       - uses: actions/checkout@v4
         with:
           repository: local-hosting/composer
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          ref: chore/composer-vocab-merge
+          ref: main
           path: stack/composer
       - uses: actions/checkout@v4
         with:
           repository: local-hosting/airlink
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          ref: chore/composer-consumer
+          ref: main
           path: stack/airlink
       - uses: actions/checkout@v4
         with:
           repository: local-hosting/airframe
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          ref: chore/composer-consumer
+          ref: main
           path: stack/airframe
       - uses: actions/setup-node@v4
         with:
@@ -69,7 +69,7 @@ jobs:
         env:
           YARN_ENABLE_SCRIPTS: "true"
         run: yarn build
-      - working-directory: stack/local-ai-
+      - working-directory: stack/ai-local
         run: yarn install --immutable
-      - working-directory: stack/local-ai-
+      - working-directory: stack/ai-local
         run: yarn ci

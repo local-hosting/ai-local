@@ -89,7 +89,7 @@ export {
 export {
   handleLocalAiRoutes,
   createLocalAiRouteContext,
-} from './api/local-ai-routes.js'
-export type { LocalAiRouteContext } from './api/local-ai-routes.js'
+} from './api/ai-local-routes.js'
+export type { LocalAiRouteContext } from './api/ai-local-routes.js'
 export { isAuthorized } from './api/auth.js'
 export type * from './types/index.js'

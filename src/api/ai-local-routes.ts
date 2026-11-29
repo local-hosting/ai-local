@@ -21,7 +21,7 @@ export function createLocalAiRouteContext(startupErrors: string[] = []): LocalAi
 }
 
 /**
- * Handle local-ai HTTP routes. Returns true when the request was handled.
+ * Handle ai-local HTTP routes. Returns true when the request was handled.
  */
 export async function handleLocalAiRoutes(
   req: http.IncomingMessage,

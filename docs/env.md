@@ -6,7 +6,7 @@ All operational names use the **`LOCAL_AI_`** prefix.
 |----------|---------|---------|
 | `PORT` | Gateway listen port | `8090` |
 | `LOCAL_AI_BIND_HOST` | `127.0.0.1` or `0.0.0.0` | `127.0.0.1` |
-| `LOCAL_AI_SERVICE_ID` | `GET /` metadata | `local-ai` |
+| `LOCAL_AI_SERVICE_ID` | `GET /` metadata | `ai-local` |
 | `LOCAL_AI_VERSION` | `GET /` metadata | package version |
 | `LOCAL_AI_API_KEY` | Gateway Bearer auth | unset (open) |
 | `LOCAL_AI_BOOT_MODE` | `GET /` metadata | unset |
@@ -21,7 +21,7 @@ All operational names use the **`LOCAL_AI_`** prefix.
 | `LOCAL_AI_N_PARALLEL` | llama `-np` | `1` |
 | `LOCAL_AI_THREADS` | llama `-t` | cgroup / `nproc` |
 | `LOCAL_AI_WEIGHTS_MODE` | `mmap` or `resident` | `mmap` |
-| `LOCAL_AI_RESIDENT_GGUF_PATH` | Copy target when `resident` | `/tmp/local-ai/model.gguf` |
+| `LOCAL_AI_RESIDENT_GGUF_PATH` | Copy target when `resident` | `/tmp/ai-local/model.gguf` |
 | `LOCAL_AI_LLAMA_API_KEY` | llama-server `--api-key` | unset |
 | `LOCAL_AI_LLAMA_SERVER_BIN` | llama binary path | `/app/llama-server` |
 | `LOCAL_AI_LLAMA_WAIT_SEC` | Boot wait budget | `1200` |

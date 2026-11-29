@@ -7,7 +7,7 @@ import {
   createLocalAiRouteContext,
   handleLocalAiRoutes,
   type LocalAiRouteContext,
-} from './local-ai-routes.js'
+} from './ai-local-routes.js'
 
 export function manifestVerificationErrors(): string[] {
   try {
@@ -53,7 +53,7 @@ export function startServer(config: ServiceConfig): http.Server {
   }
   const server = createServer(config, errors)
   server.listen(config.port, config.bindHost, () => {
-    console.log(`local-ai gateway on http://${config.bindHost}:${config.port}`)
+    console.log(`ai-local gateway on http://${config.bindHost}:${config.port}`)
   })
   return server
 }
