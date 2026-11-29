@@ -7,8 +7,8 @@ Files are **gitignored**; use `uri` in [`MANIFEST.json`](./MANIFEST.json) (canon
 ```bash
 # Runtime / boot — picks MANIFEST entry + GGUF path + llama alias
 export LOCAL_AI_COMPOSE_MODEL=qwen2.5-1.5b-instruct
-yarn workspace @local-hosting/ai-local resolve:composer          # path
-yarn workspace @local-hosting/ai-local resolve:composer --field alias
+yarn resolve:composer          # path
+yarn resolve:composer --field alias
 
 # Or pin in MANIFEST.json: chosen_composer / fallback_composer
 ```
@@ -54,12 +54,11 @@ mv Qwen_Qwen3-0.6B-Q4_K_M.gguf qwen3-0.6b-instruct-q4_k_m.gguf
 
 After download, run `shasum -a 256` on each file and compare to `MANIFEST.json` when promoting a model from `candidate` to `active`.
 
-## Compose eval
+## Compose eval (`@local-hosting/stack-runtime`)
 
-Eval model list is **derived from this MANIFEST** (no duplicate GGUF table elsewhere). Subset a run by model alias:
+Eval model list is **derived from this MANIFEST** (no duplicate GGUF table in stack-runtime). See [`stack-runtime/docs/resilience-geo-eval.md`](../../stack-runtime/docs/resilience-geo-eval.md). Subset a run:
 
 ```bash
-LOCAL_AI_EVAL_COMPOSE_MODELS=qwen3-0.6b-instruct,qwen3-1.7b-instruct
+LOCAL_AI_EVAL_COMPOSE_MODELS=qwen3-0.6b-instruct,qwen3-1.7b-instruct \
+  yarn workspace @local-hosting/stack-runtime eval:everyday-spatial:live
 ```
-
-Run full corpus / product eval in the **consumer repo** that pins this MANIFEST (not in **ai-local**).

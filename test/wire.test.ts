@@ -6,8 +6,8 @@ import {
   formatPackDelta,
   parsePackDelta,
 } from '../src/wire/encode-decode.js'
-import { composeIntentToWireFrame } from '../src/wire/intent-from-compose.js'
-import { minimalVocabFixture } from '../src/fixtures/minimal-vocab.js'
+import { composeIntentToWireFrame } from '../src/wire/intent-from-composer.js'
+import { demoVocabFixture } from '../src/vocab/fixture-demo.js'
 import { rulesFallbackIntent } from '../src/compose/rules-fallback.js'
 import type { EventSummary } from '../src/types/event-summary.js'
 
@@ -53,8 +53,8 @@ describe('compact air frames', () => {
       candidate_resource_ids: [],
       actors: ['PR_1'],
     }
-    const intent = rulesFallbackIntent(minimalVocabFixture, event, { latency_ms: 0 })
-    const frame = composeIntentToWireFrame(minimalVocabFixture, intent)
+    const intent = rulesFallbackIntent(demoVocabFixture, event, { latency_ms: 0 })
+    const frame = composeIntentToWireFrame(demoVocabFixture, intent)
     expect(frame?.vocab_base).toMatch(/^fp-/)
     expect(frame?.vocab_base).toBe(intent.vocab_tip)
     expect(frame?.event_code).toBe(1)
