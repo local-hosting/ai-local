@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { readMessageCorpus } from '@local-hosting/compose/messages'
+import { readMessageCorpus } from '@local-hosting/composer/messages'
 import { mapQuestionLexicon } from '../src/map/lexicon-question.js'
 import { mapReportLexicon } from '../src/map/lexicon-report.js'
 import { QUESTION_LABELS, REPORT_TYPES } from '../src/types/map.js'

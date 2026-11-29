@@ -2,4 +2,4 @@ export type {
   LocalSymbolTablePack,
   SymbolTableEntry,
   SymbolKind,
-} from '@local-hosting/compose'
+} from '@local-hosting/composer'

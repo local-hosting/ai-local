@@ -6,8 +6,6 @@
 - Who elevates `band` / `trend` / `sensors_agreeing` before `/compose`.
 - Community locker DID convention + compose vs vocab packs.
 - Ratings UX owner vs schema-only here; ACL-validated rating writes.
-- Pattern→event summary: rules vs optional agent (callers or `@local-hosting/spatial-ai`).
+- Pattern→event summary: rules vs optional agent (callers or upstream hosts).
 - Compact uint16 code assignment/versioning for thin-pipe wire.
 - Prefer packed intent codec on air vs text envelope helpers only.
-
-Spatial / place pipeline work lives in **`@local-hosting/spatial-ai`** (see that package’s `docs/`).

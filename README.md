@@ -4,7 +4,6 @@
 
 **Local AI** (basic layer): constrained **compose** (llama.cpp) and **map** (GLiNER), TypeScript-first, loopback-only. No geo required.
 
-For place-grounded offline spatial pipelines, use **`@local-hosting/spatial-ai`**, which depends on this package.
 
 Elevation and vocab are upstream; this service accepts **IDs-only** elevated payloads.
 
@@ -18,18 +17,10 @@ Elevation and vocab are upstream; this service accepts **IDs-only** elevated pay
 
 ## Commands
 
-From the **local-hosting** workspace root:
+From this repo (sibling **`composer/`** under `local-hosting/`):
 
 ```bash
-yarn install --ignore-engines
-yarn workspace @local-hosting/local-ai typecheck
-yarn workspace @local-hosting/local-ai test
-yarn workspace @local-hosting/local-ai start
-```
-
-Or from this package after a root `yarn install`:
-
-```bash
+yarn install
 yarn typecheck && yarn test && yarn start
 node services/gliner/app.py
 yarn eval
@@ -37,4 +28,4 @@ yarn eval
 
 See `docs/` for elevate wrap, wire trade, ratings, adapters, runtime boot, and [env.md](docs/env.md) (`LOCAL_AI_*` only).
 
-Depends on **`@local-hosting/compose`** (languages + codecs used internally). Graph: `spatial-ai → local-ai → compose → frames`. Import codecs from `@local-hosting/compose` (or `@local-hosting/frames`), not via this package’s barrel.
+Depends on **`@local-hosting/composer`** (languages + codecs used internally). Graph: `local-ai → composer → airframe`. Import codecs from `@local-hosting/composer` (or `@local-hosting/airframe`), not via this package’s barrel.

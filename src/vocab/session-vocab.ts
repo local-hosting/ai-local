@@ -1,5 +1,5 @@
-import { resolvePackId, type PackMode } from '@local-hosting/compose'
-import { loadPack } from '@local-hosting/vocab'
+import { resolvePackId, type PackMode } from '@local-hosting/composer'
+import { loadPack } from '@local-hosting/composer'
 import type { Vocabulary } from '../types/vocabulary.js'
 import { vocabularyTip } from './symbol-table.js'
 import { vocabularySchema } from './schemas.js'
