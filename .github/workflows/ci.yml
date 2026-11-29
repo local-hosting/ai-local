@@ -54,6 +54,12 @@ jobs:
             echo "::error::Set LOCAL_HOSTING_REPO_TOKEN (read:packages) for npm deps."
             exit 1
           fi
+      - working-directory: stack/airlink
+        run: yarn install --immutable
+      - working-directory: stack/airlink
+        env:
+          YARN_ENABLE_SCRIPTS: "true"
+        run: yarn build
       - working-directory: stack/airframe
         run: yarn install --immutable
       - working-directory: stack/airframe
