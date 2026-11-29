@@ -13,7 +13,7 @@ yarn resolve:composer --field alias
 # Or pin in MANIFEST.json: chosen_composer / fallback_composer
 ```
 
-Current defaults (see [compose-model-eval.md](../../docs/compose-model-eval.md)): **chosen** `qwen3-0.6b-instruct`, **fallback** `qwen2.5-1.5b-instruct`.
+Current defaults (see [compose-models.md](../docs/compose-models.md)): **chosen** `qwen3-0.6b-instruct`, **fallback** `qwen2.5-1.5b-instruct`.
 
 ## Download (rename to manifest `filename`)
 
@@ -54,11 +54,6 @@ mv Qwen_Qwen3-0.6B-Q4_K_M.gguf qwen3-0.6b-instruct-q4_k_m.gguf
 
 After download, run `shasum -a 256` on each file and compare to `MANIFEST.json` when promoting a model from `candidate` to `active`.
 
-## Compose eval (`@local-hosting/stack-runtime`)
+## Compose eval
 
-Eval model list is **derived from this MANIFEST** (no duplicate GGUF table in stack-runtime). See [`stack-runtime/docs/resilience-geo-eval.md`](../../stack-runtime/docs/resilience-geo-eval.md). Subset a run:
-
-```bash
-LOCAL_AI_EVAL_COMPOSE_MODELS=qwen3-0.6b-instruct,qwen3-1.7b-instruct \
-  yarn workspace @local-hosting/stack-runtime eval:everyday-spatial:live
-```
+**MANIFEST.json** is the only GGUF table in this repo. Live multi-model corpus runs are not bundled here — see [compose-models.md](../docs/compose-models.md) and [OPEN_ITEMS.md](../docs/OPEN_ITEMS.md).

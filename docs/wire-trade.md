@@ -5,11 +5,11 @@
 **Thin pipe:** symbol + **vocab tip (content fingerprint)** + compact codes — expand/compress via `@local-hosting/composer` (`src/expand/`); helpers in `src/wire/`. Pack rows → air via `src/wire/pack-delta.ts` (host pack store remains source of truth).
 
 - Simulation envelope: `symbol + base + hex` (`base` = tip fingerprint)
-- Pack announce (stack-runtime): `peer>>pack@<fingerprint>::…` — tip id aligns with thin `vocab_base`
+- Pack announce (`src/wire/pack-announce.ts`): `peer>>pack@<fingerprint>::…` — tip id aligns with thin `vocab_base`
 - Intent body: symbol `4` + tip + compact action/place/actor codes
 - Rating fields: `itemId^rating=not_here^event_id=…` (from `community_compose_rating` pack item)
 
-Crosswalk + packed codecs live in `@local-hosting/composer`. Pack-announce grammar stays in stack-runtime.
+Crosswalk + packed codecs live in `@local-hosting/composer`. Pack-announce parse/format lives in this repo (`src/wire/pack-announce.ts`).
 
 ## Fat / thin tip contract
 

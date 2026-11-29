@@ -62,7 +62,7 @@ Or `yarn start` in the **ai-local** repo checkout.
 | Link planning on wire | `@local-hosting/airframe/link` + `@local-hosting/airlink` | Optional peer |
 | Queue / egress | `@local-hosting/spool` | Separate product |
 
-**Graph:** `your-app → ai-local → composer → airframe` (geo layers add their own repo on top).
+**Graph:** `your-app → ai-local → composer → airframe`.
 
 ## Examples
 

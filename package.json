@@ -23,14 +23,14 @@
     "build": "tsc -p tsconfig.build.json",
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "verify:toolchain": "node scripts/verify-toolchain.mjs",
     "validate": "yarn typecheck",
     "test": "vitest run",
-    "ci": "yarn validate && yarn test",
+    "ci": "yarn verify:toolchain && yarn validate && yarn test",
     "test:watch": "vitest",
     "start": "node --import tsx src/api/start-server.ts",
     "start:boot": "sh runtime/boot.sh",
-    "resolve:composer": "node --import tsx scripts/resolve-composer.ts",
-    "eval": "node --import tsx eval/run-eval.ts"
+    "resolve:composer": "node --import tsx scripts/resolve-composer.ts"
   },
   "dependencies": {
     "@local-hosting/composer": "portal:../composer",

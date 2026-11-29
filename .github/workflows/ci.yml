@@ -26,19 +26,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: local-hosting/composer
-          ref: dev
+          ref: main
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
           path: stack/composer
       - uses: actions/checkout@v4
         with:
           repository: local-hosting/airframe
-          ref: dev
+          ref: main
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
           path: stack/airframe
       - uses: actions/checkout@v4
         with:
           repository: local-hosting/airlink
-          ref: dev
+          ref: main
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
           path: stack/airlink
       - uses: actions/setup-node@v4

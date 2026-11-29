@@ -21,7 +21,7 @@ jobs:
           node-version: '26'
           registry-url: https://npm.pkg.github.com
           scope: '@local-hosting'
-          # Org PAT can read/write packages published by workspace stack publish.
+          # Org PAT for GitHub Packages publish on tag.
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
       - run: |
           corepack enable
