@@ -53,7 +53,7 @@ export function buildComposeMessages(
     JSON.stringify(event),
   ]
   if (context.resident_text?.trim()) {
-    userParts.push('Resident message:', context.resident_text.trim())
+    userParts.push('User message:', context.resident_text.trim())
   }
   if (context.question_label && context.question_label !== 'other') {
     userParts.push(`Question type: ${context.question_label}`)

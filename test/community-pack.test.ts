@@ -11,7 +11,7 @@ import {
   intentItemToWire,
   ratingItemToPackDelta,
 } from '../src/wire/pack-delta.js'
-import { demoVocabFixture } from '../src/vocab/fixture-demo.js'
+import { minimalVocabFixture } from '../src/fixtures/minimal-vocab.js'
 import type { EventSummary } from '../src/types/event-summary.js'
 import {
   buildCommunityComposeIntentItem,
@@ -21,7 +21,7 @@ import {
 } from '../src/wrap/community-pack-items.js'
 import { elevateForCompose } from '../src/wrap/elevate-for-compose.js'
 
-const locker = 'did:locker:community-demo'
+const peer = 'did:example:community-demo'
 const packCompose = 'community-compose'
 const packVocab = 'community-ai'
 
@@ -41,20 +41,20 @@ describe('community pack wrap', () => {
       candidate_resource_ids: [],
       actors: ['PR_1'],
     }
-    expect(elevateForCompose({ vocab: demoVocabFixture, event }).ok).toBe(true)
-    expect(elevateForCompose({ vocab: demoVocabFixture, event, raw_sensors: [] }).ok).toBe(
+    expect(elevateForCompose({ vocab: minimalVocabFixture, event }).ok).toBe(true)
+    expect(elevateForCompose({ vocab: minimalVocabFixture, event, raw_sensors: [] }).ok).toBe(
       false,
     )
     expect(
-      elevateForCompose({ vocab: demoVocabFixture, event, unsealed_items: [{}] }).ok,
+      elevateForCompose({ vocab: minimalVocabFixture, event, unsealed_items: [{}] }).ok,
     ).toBe(false)
   })
 
   it('shapes vocab pack write from demo vocab', () => {
     const item = buildCommunityAiVocabItem({
-      locker_did: locker,
+      peer_id: peer,
       pack_id: packVocab,
-      vocab: demoVocabFixture,
+      vocab: minimalVocabFixture,
     })
     const write = toCommunityPackWrite(item)
     expect(write.pack_id).toBe(packVocab)
@@ -77,7 +77,7 @@ describe('community pack wrap', () => {
       candidate_resource_ids: ['R_1'],
       actors: ['PR_1'],
     }
-    const elevated = elevateForCompose({ vocab: demoVocabFixture, event })
+    const elevated = elevateForCompose({ vocab: minimalVocabFixture, event })
     expect(elevated.ok).toBe(true)
     if (!elevated.ok) return
 
@@ -85,11 +85,11 @@ describe('community pack wrap', () => {
       latency_ms: 0,
     })
     const item = buildCommunityComposeIntentItem({
-      locker_did: locker,
+      peer_id: peer,
       pack_id: packCompose,
       intent,
     })
-    const wire = intentItemToWire(demoVocabFixture, item)
+    const wire = intentItemToWire(minimalVocabFixture, item)
     expect(wire?.startsWith('4:')).toBe(true)
 
     const delta = communityPackItemToPackDelta(item, {
@@ -103,7 +103,7 @@ describe('community pack wrap', () => {
 
   it('rating pack item → pack delta → peer pack view', () => {
     const item = buildCommunityComposeRatingItem({
-      locker_did: locker,
+      peer_id: peer,
       pack_id: packCompose,
       item_id: 'rating-1',
       rating: {

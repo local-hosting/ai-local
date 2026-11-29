@@ -2,7 +2,7 @@ import type { PackDeltaFrame } from '../types/wire.js'
 
 /**
  * In-memory stand-in for a community pack replica after thin-pipe delivery.
- * Host still owns real locker merges — this validates delta semantics.
+ * Host still owns storage merges — this validates delta semantics only.
  */
 export type CommunityPackView = Map<string, Record<string, string | number>>
 

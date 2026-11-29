@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { randomUUID } from 'node:crypto'
 import { composeRequestSchema } from '../src/vocab/schemas.js'
-import { demoVocabFixture } from '../src/vocab/fixture-demo.js'
+import { minimalVocabFixture } from '../src/fixtures/minimal-vocab.js'
 
 describe('vocab schema (events only)', () => {
   it('accepts current compose request shape', () => {
     const parsed = composeRequestSchema.safeParse({
-      vocab: demoVocabFixture,
+      vocab: minimalVocabFixture,
       event: {
         event_id: randomUUID(),
         event_ref: 'E_1',
@@ -26,10 +26,10 @@ describe('vocab schema (events only)', () => {
   })
 
   it('rejects legacy situations / situation_hint', () => {
-    const { events: _events, ...restVocab } = demoVocabFixture
+    const { events: _events, ...restVocab } = minimalVocabFixture
     const legacyVocab = {
       ...restVocab,
-      situations: demoVocabFixture.events,
+      situations: minimalVocabFixture.events,
     }
 
     expect(

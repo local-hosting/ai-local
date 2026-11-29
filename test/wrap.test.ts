@@ -11,7 +11,7 @@ describe('wrap', () => {
 
   it('builds community compose rating item', () => {
     const item = buildCommunityComposeRatingItem({
-      locker_did: 'did:locker:demo',
+      peer_id: 'did:example:demo',
       pack_id: 'community-compose',
       rating: {
         event_id: 'e1',

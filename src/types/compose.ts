@@ -14,11 +14,11 @@ export type PlaceRankingHint = {
 export type ComposeRequest = {
   vocab: Vocabulary
   event: EventSummary
-  /** Resident question or report text (spatial compose). */
+  /** Optional end-user message (product layers set this). */
   resident_text?: string
-  /** Geo-ranked place candidates shown to the composer. */
+  /** Ranked place candidates by id (product layers set this). */
   place_ranking?: PlaceRankingHint[]
-  /** Mapped question type (spatial path); steers prompt + narrowed actions. */
+  /** Mapped question type; steers prompt + narrowed actions. */
   question_label?: ComposeQuestionLabel
 }
 

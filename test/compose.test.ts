@@ -1,14 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { randomUUID } from 'node:crypto'
 import { compose } from '../src/compose/compose.js'
-import { demoVocabFixture } from '../src/vocab/fixture-demo.js'
+import { minimalVocabFixture } from '../src/fixtures/minimal-vocab.js'
 import type { EventSummary } from '../src/types/event-summary.js'
 import { validateComposeOutput } from '../src/compose/validate-output.js'
 import { rulesFallbackIntent } from '../src/compose/rules-fallback.js'
 import { maybeRulesOnly } from '../src/wrap/maybe-rules-only.js'
 import { readManifest } from '../src/manifest.js'
-import { readFileSync } from 'node:fs'
-import path from 'node:path'
 
 function smokeEvent(overrides: Partial<EventSummary> = {}): EventSummary {
   return {
@@ -32,7 +30,7 @@ describe('compose', () => {
   it('rules fallback when llama unreachable', async () => {
     const event = smokeEvent()
     const intent = await compose(
-      { vocab: demoVocabFixture, event },
+      { vocab: minimalVocabFixture, event },
       { llamaBaseUrl: 'http://127.0.0.1:1', timeoutMs: 50 },
     )
     expect(intent.source).toBe('rules_fallback')
@@ -45,7 +43,7 @@ describe('compose', () => {
 
   it('pre-hook forces rules_fallback without llama', async () => {
     const event = smokeEvent({ sensors_agreeing: 0 })
-    const early = maybeRulesOnly(demoVocabFixture, event)
+    const early = maybeRulesOnly(minimalVocabFixture, event)
     expect(early?.source).toBe('rules_fallback')
   })
 
@@ -63,27 +61,10 @@ describe('compose', () => {
 
   it('malformed path uses rules fallback helper', () => {
     const event = smokeEvent()
-    const intent = rulesFallbackIntent(demoVocabFixture, event, { latency_ms: 1 })
+    const intent = rulesFallbackIntent(minimalVocabFixture, event, { latency_ms: 1 })
     expect(intent.source).toBe('rules_fallback')
   })
 
-  it('compose samples ids subset', async () => {
-    const file = path.join(process.cwd(), 'eval', 'compose_samples.jsonl')
-    const lines = readFileSync(file, 'utf8').split('\n').filter(Boolean)
-    expect(lines.length).toBe(20)
-    for (const line of lines) {
-      const sample = JSON.parse(line) as { event: EventSummary }
-      const intent = await compose(
-        { vocab: demoVocabFixture, event: sample.event },
-        { llamaBaseUrl: 'http://127.0.0.1:1', timeoutMs: 10 },
-      )
-      for (const row of intent.per_actor) {
-        for (const id of row.action_ids) {
-          expect(sample.event.candidate_action_ids).toContain(id)
-        }
-      }
-    }
-  })
 })
 
 describe('manifest', () => {

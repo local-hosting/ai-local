@@ -1,0 +1,9 @@
+{
+  "name": "example-ai-local-sdk-consumer",
+  "private": true,
+  "type": "module",
+  "description": "Template only — install @local-hosting/ai-local from GitHub Packages in your app",
+  "dependencies": {
+    "@local-hosting/ai-local": "^0.1.0"
+  }
+}

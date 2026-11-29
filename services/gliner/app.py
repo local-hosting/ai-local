@@ -15,13 +15,14 @@ PORT = int(os.environ.get("LOCAL_AI_GLINER_PORT", "8091"))
 CONFIDENCE_FLOOR = 0.5
 MODEL_ID = os.environ.get("LOCAL_AI_GLINER_MODEL", "fastino/gliner2-base-v1")
 
-_CATALOG_PATH = (
-    Path(__file__).resolve().parents[2] / "src" / "map" / "map-catalog.json"
-)
+def _default_catalog_path() -> Path:
+    return Path(__file__).resolve().parents[2] / "src" / "map" / "map-catalog.json"
 
 
 def _load_catalog() -> dict[str, Any]:
-    with _CATALOG_PATH.open(encoding="utf-8") as fh:
+    raw = os.environ.get("LOCAL_AI_MAP_CATALOG_PATH", "").strip()
+    path = Path(raw) if raw else _default_catalog_path()
+    with path.open(encoding="utf-8") as fh:
         return json.load(fh)
 
 
