@@ -1,6 +1,6 @@
 # Adopting the local-hosting base layer
 
-**Universal local AI base** — any on-device or loopback project can use this without adopting a specific product stack, geo, lockers, or ledger runtimes. Place-grounded or hyperlocal products **outside this org** build on tiers below; see [boundary.md](./boundary.md).
+**Universal local AI base** — any on-device or loopback project can use this without adopting a specific product stack, geo, lockers, or ledger runtimes. Place-grounded products **outside this org** build on tiers below; see [boundary.md](./boundary.md).
 
 | In scope | Out of scope (your app or another package) |
 |----------|-----------------------------------------------|
