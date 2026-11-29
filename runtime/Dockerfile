@@ -1,5 +1,5 @@
-# Reference image: llama-server + local-ai gateway (mesh-ready).
-# Build context: local-ai repo root. Requires YARN_NPM_AUTH_TOKEN for @local-hosting/*.
+# Reference image: llama-server + ai-local gateway (mesh-ready).
+# Build context: ai-local repo root. Requires YARN_NPM_AUTH_TOKEN for @local-hosting/*.
 
 FROM node:22-bookworm-slim AS build
 WORKDIR /app
@@ -17,7 +17,7 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 COPY --from=node:22-bookworm-slim /usr/local/bin/node /usr/local/bin/node
-COPY --from=build /app /app/local-ai
+COPY --from=build /app /app/ai-local
 
 ENV LOCAL_AI_BIND_HOST=0.0.0.0
 ENV LOCAL_AI_LLAMA_PORT=11435
@@ -29,10 +29,10 @@ ENV LOCAL_AI_CTX_SIZE=8192
 ENV LOCAL_AI_N_PARALLEL=1
 ENV LOCAL_AI_WEIGHTS_MODE=mmap
 
-WORKDIR /app/local-ai
+WORKDIR /app/ai-local
 EXPOSE 11434
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=1200s --retries=5 \
   CMD curl -fsS "http://127.0.0.1:${PORT}/health" >/dev/null || exit 1
 
-CMD ["/bin/sh", "/app/local-ai/runtime/boot.sh"]
+CMD ["/bin/sh", "/app/ai-local/runtime/boot.sh"]

@@ -1,3 +1,4 @@
+.env.yarn-auth
 node_modules/
 dist/
 .venv/

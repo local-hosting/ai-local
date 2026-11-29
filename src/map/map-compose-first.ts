@@ -1,4 +1,4 @@
-import { composeFromVocabulary } from '@local-hosting/compose'
+import { composeFromVocabulary } from '@local-hosting/composer'
 import type { ReportMapResult } from '../types/map.js'
 import type { SupportedLanguage, Vocabulary } from '../types/vocabulary.js'
 

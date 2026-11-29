@@ -2,7 +2,7 @@ import {
   intentCodec,
   intentToCompact,
   compactToIntent,
-} from '@local-hosting/compose'
+} from '@local-hosting/composer'
 import type { IntentFrame } from '../types/wire.js'
 
 export { parsePackDelta, formatPackDelta } from './pack-announce.js'

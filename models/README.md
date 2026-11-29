@@ -1,4 +1,4 @@
-# Composer GGUF weights (`local-ai/models/`)
+# Composer GGUF weights (`ai-local/models/`)
 
 Files are **gitignored**; use `uri` in [`MANIFEST.json`](./MANIFEST.json) (canonical `filename` on disk). Qwen3 *-instruct* names map to bartowski **Qwen3** base GGUFs (post-trained instruct; same weights Qwen ships for edge).
 
@@ -7,8 +7,8 @@ Files are **gitignored**; use `uri` in [`MANIFEST.json`](./MANIFEST.json) (canon
 ```bash
 # Runtime / boot — picks MANIFEST entry + GGUF path + llama alias
 export LOCAL_AI_COMPOSE_MODEL=qwen2.5-1.5b-instruct
-yarn workspace @local-hosting/local-ai resolve:composer          # path
-yarn workspace @local-hosting/local-ai resolve:composer --field alias
+yarn resolve:composer          # path
+yarn resolve:composer --field alias
 
 # Or pin in MANIFEST.json: chosen_composer / fallback_composer
 ```
@@ -18,7 +18,7 @@ Current defaults (see [compose-model-eval.md](../../docs/compose-model-eval.md))
 ## Download (rename to manifest `filename`)
 
 ```bash
-cd local-ai/models
+cd ai-local/models
 
 curl -fL \
   'https://huggingface.co/bartowski/Qwen_Qwen3-0.6B-GGUF/resolve/main/Qwen_Qwen3-0.6B-Q4_K_M.gguf' \

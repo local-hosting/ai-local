@@ -6,7 +6,7 @@ import {
   formatPackDelta,
   parsePackDelta,
 } from '../src/wire/encode-decode.js'
-import { composeIntentToWireFrame } from '../src/wire/intent-from-compose.js'
+import { composeIntentToWireFrame } from '../src/wire/intent-from-composer.js'
 import { demoVocabFixture } from '../src/vocab/fixture-demo.js'
 import { rulesFallbackIntent } from '../src/compose/rules-fallback.js'
 import type { EventSummary } from '../src/types/event-summary.js'

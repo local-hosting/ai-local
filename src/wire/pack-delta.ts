@@ -6,7 +6,7 @@ import type {
 import type { IntentFrame, PackDeltaFrame } from '../types/wire.js'
 import type { Vocabulary } from '../types/vocabulary.js'
 import { encodeIntentFrame } from './encode-decode.js'
-import { composeIntentToWireFrame } from './intent-from-compose.js'
+import { composeIntentToWireFrame } from './intent-from-composer.js'
 
 /**
  * Map community pack rows → host pack-announcement frames.

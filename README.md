@@ -1,6 +1,6 @@
-# @local-hosting/local-ai
+# @local-hosting/ai-local
 
-**Repo:** [local-hosting/local-ai](https://github.com/local-hosting/local-ai)
+**Repo:** [local-hosting/ai-local](https://github.com/local-hosting/ai-local)
 
 **Local AI** (basic layer): constrained **compose** (llama.cpp) and **map** (GLiNER), TypeScript-first, loopback-only. No geo required.
 
@@ -18,16 +18,15 @@ Elevation and vocab are upstream; this service accepts **IDs-only** elevated pay
 
 ## Commands
 
-From the **local-hosting** workspace root:
+From this repo (Yarn 4 via `yarnPath` in `.yarnrc.yml` — `gh auth login` or `NODE_AUTH_TOKEN` for GitHub Packages):
 
 ```bash
-yarn install --ignore-engines
-yarn workspace @local-hosting/local-ai typecheck
-yarn workspace @local-hosting/local-ai test
-yarn workspace @local-hosting/local-ai start
+yarn install
+yarn ci
+yarn start
 ```
 
-Or from this package after a root `yarn install`:
+Or individual scripts:
 
 ```bash
 yarn typecheck && yarn test && yarn start
@@ -37,4 +36,4 @@ yarn eval
 
 See `docs/` for elevate wrap, wire trade, ratings, adapters, runtime boot, and [env.md](docs/env.md) (`LOCAL_AI_*` only).
 
-Depends on **`@local-hosting/compose`** (languages + codecs used internally). Graph: `stack-runtime → local-ai → compose → frames`. Import codecs from `@local-hosting/compose` (or `@local-hosting/frames`), not via this package’s barrel.
+Depends on **`@local-hosting/composer`** (languages + codecs used internally). Graph: `stack-runtime → ai-local → composer → frames`. Import codecs from `@local-hosting/composer` (or `@local-hosting/frames`), not via this package’s barrel.

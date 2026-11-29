@@ -1,4 +1,4 @@
-import { composeIntentToCompact, compactToIntent, vocabularyTip } from '@local-hosting/compose'
+import { composeIntentToCompact, compactToIntent, vocabularyTip } from '@local-hosting/composer'
 import type { ComposeIntent } from '../types/compose.js'
 import type { Vocabulary } from '../types/vocabulary.js'
 import type { IntentFrame } from '../types/wire.js'

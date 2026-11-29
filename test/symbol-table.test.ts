@@ -6,7 +6,7 @@ import {
   vocabularyToSymbolTable,
 } from '../src/vocab/symbol-table.js'
 import { encodeIntentFrame, decodeIntentFrame } from '../src/wire/encode-decode.js'
-import { composeIntentToWireFrame } from '../src/wire/intent-from-compose.js'
+import { composeIntentToWireFrame } from '../src/wire/intent-from-composer.js'
 import { rulesFallbackIntent } from '../src/compose/rules-fallback.js'
 import { randomUUID } from 'node:crypto'
 

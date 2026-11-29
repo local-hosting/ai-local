@@ -2,14 +2,14 @@
 
 **Fat pipe (Wi‑Fi/USB/pack sync):** GGUF, full vocab labels, community pack items (snapshot bodies).
 
-**Thin pipe:** symbol + **vocab tip (content fingerprint)** + compact codes — expand/compress via `@local-hosting/compose` (`src/expand/`); helpers in `src/wire/`. Pack rows → air via `src/wire/pack-delta.ts` (host pack store remains source of truth).
+**Thin pipe:** symbol + **vocab tip (content fingerprint)** + compact codes — expand/compress via `@local-hosting/composer` (`src/expand/`); helpers in `src/wire/`. Pack rows → air via `src/wire/pack-delta.ts` (host pack store remains source of truth).
 
 - Simulation envelope: `symbol + base + hex` (`base` = tip fingerprint)
 - Pack announce (stack-runtime): `peer>>pack@<fingerprint>::…` — tip id aligns with thin `vocab_base`
 - Intent body: symbol `4` + tip + compact action/place/actor codes
 - Rating fields: `itemId^rating=not_here^event_id=…` (from `community_compose_rating` pack item)
 
-Crosswalk + packed codecs live in `@local-hosting/compose`. Pack-announce grammar stays in stack-runtime.
+Crosswalk + packed codecs live in `@local-hosting/composer`. Pack-announce grammar stays in stack-runtime.
 
 ## Fat / thin tip contract
 
@@ -25,7 +25,7 @@ Crosswalk + packed codecs live in `@local-hosting/compose`. Pack-announce gramma
 
 Each local box **maintains**:
 
-1. **Community vocab pack** in the community pack store — string ids + labels (`SUPPORTED_LANGUAGES` from `@local-hosting/compose`: ar, en, es, fr, he, hi, it, nl, pt, ta, zh-Hans, zh-Hant).
+1. **Community vocab pack** in the community pack store — string ids + labels (`SUPPORTED_LANGUAGES` from `@local-hosting/composer`: ar, en, es, fr, he, hi, it, nl, pt, ta, zh-Hans, zh-Hant).
 2. **`VocabStore` frontier** (`vocabularyToVocabStore`) — one or more tips; encode with `active`; decode via `expandWithStore`.
 3. **`LocalSymbolTablePack`** view (`vocabularyToSymbolTable`) — `vocab_base` = content fingerprint of entries.
 

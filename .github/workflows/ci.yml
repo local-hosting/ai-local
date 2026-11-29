@@ -1,4 +1,4 @@
-# Toolchain aligned with local-hosting/workspace tooling/toolchain.json
+# Self-contained CI — Yarn 4; portal `../composer` + its stack siblings.
 name: ci
 on:
   push:
@@ -13,6 +13,7 @@ env:
   TOOLCHAIN_NODE: "26"
   TOOLCHAIN_YARN: "4.18.1"
   YARN_NPM_AUTH_TOKEN: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
+  NODE_AUTH_TOKEN: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
   YARN_ENABLE_SCRIPTS: "false"
 
 jobs:
@@ -21,60 +22,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: local-hosting/workspace
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws
+          path: stack/ai-local
       - uses: actions/checkout@v4
         with:
-          repository: local-hosting/comms
+          repository: local-hosting/composer
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/comms
+          path: stack/composer
       - uses: actions/checkout@v4
         with:
-          repository: local-hosting/frames
+          repository: local-hosting/airframe
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/frames
+          path: stack/airframe
       - uses: actions/checkout@v4
         with:
-          repository: local-hosting/compose
+          repository: local-hosting/airlink
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/compose
-      - uses: actions/checkout@v4
-        with:
-          path: ws/local-ai
-      - uses: actions/checkout@v4
-        with:
-          repository: local-hosting/stack-runtime
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/stack-runtime
-      - uses: actions/checkout@v4
-        with:
-          repository: local-hosting/vocab
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/vocab
-      - uses: actions/checkout@v4
-        with:
-          repository: local-hosting/spool
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/spool
-      - uses: actions/checkout@v4
-        with:
-          repository: local-hosting/geokit
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/geokit
-      - uses: actions/checkout@v4
-        with:
-          repository: local-hosting/geotypes
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/geotypes
+          path: stack/airlink
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.TOOLCHAIN_NODE }}
       - name: Enable Yarn
         run: corepack enable && corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
-      - working-directory: ws
+      - name: Require org packages token
+        env:
+          PAT: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
+        run: |
+          if [ -z "${PAT}" ]; then
+            echo "::error::Set LOCAL_HOSTING_REPO_TOKEN (read:packages) for npm deps."
+            exit 1
+          fi
+      - working-directory: stack/ai-local
         run: yarn install --immutable
-      - working-directory: ws
-        run: yarn bootstrap:stack
-      - working-directory: ws
-        run: yarn workspace @local-hosting/local-ai ci
+      - working-directory: stack/ai-local
+        run: yarn ci
+        env:
+          YARN_ENABLE_SCRIPTS: "true"

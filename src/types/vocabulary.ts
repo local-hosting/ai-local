@@ -9,4 +9,4 @@ export {
   type VocabActor,
   type VocabDefaults,
   type LabeledId,
-} from '@local-hosting/compose'
+} from '@local-hosting/composer'
