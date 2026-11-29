@@ -1,8 +1,8 @@
 # Elevation wrap
 
-Hosts elevate raw inputs before compose. This package only accepts **IDs-only** vocab + event summaries.
+Callers elevate raw inputs before compose. This package only accepts **IDs-only** vocab + event summaries.
 
-**Elevation (caller-side):** raw → offline stores → packs → aggregate → signal → pattern → trend → place-grounded compose.
+**Elevation (caller-side):** your pipelines produce vocab + event summaries; this package validates and models see IDs only.
 
 **Deny-list (never send to models):** raw sensors, Parquet, DB paths, unsealed item dumps, free-text corpora.
 
@@ -16,7 +16,7 @@ Hosts elevate raw inputs before compose. This package only accepts **IDs-only** 
 
 Builders: `src/wrap/community-pack-items.ts`. Gate: `elevateForCompose` (`src/wrap/elevate-for-compose.ts`).
 
-Demo: `maybeRulesOnly` stub + fixtures. Live pack writes stay in the host — **no SDK shims in this repo**.
+Tests use `src/fixtures/minimal-vocab.ts`. Live pack writes stay in the host — **no SDK shims in this repo**.
 
 ## Thin pipe vs fat pipe
 

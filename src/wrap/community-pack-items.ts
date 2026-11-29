@@ -25,13 +25,13 @@ export type BuildRatingPackItemOptions = CommunityPackRef & {
   item_id?: string
 }
 
-/** Vocab → community locker pack row (fat sync / USB). */
+/** Vocab → community pack row for fat sync (USB, mesh, any store). */
 export function buildCommunityAiVocabItem(
   opts: BuildVocabPackItemOptions,
 ): CommunityAiVocabItem {
   return {
     version: 1,
-    locker_did: opts.locker_did,
+    peer_id: opts.peer_id,
     pack_id: opts.pack_id,
     item_kind: 'community_ai_vocab',
     item_id: opts.item_id ?? `vocab:${opts.vocab.vocab_version}`,
@@ -45,7 +45,7 @@ export function buildCommunityComposeIntentItem(
 ): CommunityComposeIntentItem {
   return {
     version: 1,
-    locker_did: opts.locker_did,
+    peer_id: opts.peer_id,
     pack_id: opts.pack_id,
     item_kind: 'community_compose_intent',
     item_id: opts.item_id ?? opts.intent.event_id,
@@ -59,7 +59,7 @@ export function buildCommunityComposeRatingItem(
 ): CommunityComposeRatingItem {
   return {
     version: 1,
-    locker_did: opts.locker_did,
+    peer_id: opts.peer_id,
     pack_id: opts.pack_id,
     item_kind: 'community_compose_rating',
     item_id: opts.item_id ?? randomUUID(),
@@ -69,7 +69,7 @@ export function buildCommunityComposeRatingItem(
 
 export function toCommunityPackWrite(item: CommunityAiVocabItem | CommunityComposeIntentItem | CommunityComposeRatingItem): CommunityPackWrite {
   return {
-    locker_did: item.locker_did,
+    peer_id: item.peer_id,
     pack_id: item.pack_id,
     item,
   }

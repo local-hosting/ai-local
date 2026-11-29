@@ -3,9 +3,8 @@ import type { CommunityRating } from './ratings.js'
 import type { Vocabulary } from './vocabulary.js'
 
 /**
- * Community pack item kinds for local AI.
- * Host registers pack ids; these are pack body rows — not ledger events.
- * Live writes stay in the host — this package only shapes items.
+ * Portable community pack rows for fat sync (USB, mesh, your store).
+ * Opaque peer_id + pack_id — ai-local does not model lockers or app storage.
  */
 export type CommunityPackItemKind =
   | 'community_ai_vocab'
@@ -13,8 +12,9 @@ export type CommunityPackItemKind =
   | 'community_compose_rating'
 
 export type CommunityPackRef = {
-  locker_did: string
-  /** Pack id on the community locker (e.g. `community-ai`, `community-compose`). */
+  /** Host-defined sync peer (URI/DID/string); storage is outside ai-local. */
+  peer_id: string
+  /** Pack namespace on that peer (e.g. `community-ai`, `community-compose`). */
   pack_id: string
 }
 
@@ -45,7 +45,7 @@ export type CommunityPackItem =
 
 /** Fat-pipe write intent — host binds storage and appends; this package does not write packs. */
 export type CommunityPackWrite = {
-  locker_did: string
+  peer_id: string
   pack_id: string
   item: CommunityPackItem
 }

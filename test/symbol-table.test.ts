@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { demoVocabFixture } from '../src/vocab/fixture-demo.js'
+import { minimalVocabFixture } from '../src/fixtures/minimal-vocab.js'
 import {
   resolveCodeById,
   resolveIdByCode,
@@ -12,7 +12,7 @@ import { randomUUID } from 'node:crypto'
 
 describe('local symbol table', () => {
   it('roundtrips id ↔ code for smoke vocab', () => {
-    const table = vocabularyToSymbolTable(demoVocabFixture)
+    const table = vocabularyToSymbolTable(minimalVocabFixture)
     expect(table.entries.length).toBeGreaterThan(0)
     const id = 'P_1'
     const code = resolveCodeById(table, id)
@@ -21,7 +21,7 @@ describe('local symbol table', () => {
   })
 
   it('loRa frame uses vocab_base from symbol table', () => {
-    const table = vocabularyToSymbolTable(demoVocabFixture)
+    const table = vocabularyToSymbolTable(minimalVocabFixture)
     const event = {
       event_id: randomUUID(),
       event_ref: 'E_1',
@@ -36,8 +36,8 @@ describe('local symbol table', () => {
       candidate_resource_ids: [],
       actors: ['PR_1'],
     }
-    const intent = rulesFallbackIntent(demoVocabFixture, event, { latency_ms: 0 })
-    const frame = composeIntentToWireFrame(demoVocabFixture, intent)
+    const intent = rulesFallbackIntent(minimalVocabFixture, event, { latency_ms: 0 })
+    const frame = composeIntentToWireFrame(minimalVocabFixture, intent)
     expect(frame?.vocab_base).toBe(table.vocab_base)
     expect(table.vocab_base).toMatch(/^fp-/)
     const wire = encodeIntentFrame(frame!)

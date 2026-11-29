@@ -59,6 +59,7 @@ After download, run `shasum -a 256` on each file and compare to `MANIFEST.json` 
 Eval model list is **derived from this MANIFEST** (no duplicate GGUF table elsewhere). Subset a run by model alias:
 
 ```bash
-LOCAL_AI_EVAL_COMPOSE_MODELS=qwen3-0.6b-instruct,qwen3-1.7b-instruct \
-  LOCAL_AI_EVAL_CORPUS=everyday-spatial yarn eval
+LOCAL_AI_EVAL_COMPOSE_MODELS=qwen3-0.6b-instruct,qwen3-1.7b-instruct
 ```
+
+Run full corpus / product eval in the **consumer repo** that pins this MANIFEST (not in **ai-local**).
