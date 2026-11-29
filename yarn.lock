@@ -238,9 +238,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@local-hosting/airframe@portal:../airframe::locator=%40local-hosting%2Fcomposer%40portal%3A..%2Fcomposer%3A%3Alocator%3D%2540local-hosting%252Fai-local%2540workspace%253A."
   peerDependencies:
-    "@local-hosting/airlink": 0.3.0
+    "@local-hosting/comms": 0.3.0
   peerDependenciesMeta:
-    "@local-hosting/airlink":
+    "@local-hosting/comms":
       optional: true
   languageName: node
   linkType: soft

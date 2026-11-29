@@ -6,50 +6,29 @@
     "registry": "https://npm.pkg.github.com",
     "access": "restricted"
   },
-  "description": "Universal local AI: loopback compose + map gateway and SDK (domain-agnostic, no locker runtime).",
+  "description": "Local AI: loopback map + constrained compose for many apps (no geo required).",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/local-hosting/ai-local.git"
   },
   "type": "module",
   "license": "MPL-2.0",
-  "files": [
-    "dist",
-    "README.md",
-    "docs",
-    "examples"
-  ],
   "exports": {
-    ".": {
-      "types": "./dist/client/index.d.ts",
-      "import": "./dist/client/index.js",
-      "default": "./dist/client/index.js",
-      "development": "./src/client/index.ts"
-    },
-    "./client": {
-      "types": "./dist/client/index.d.ts",
-      "import": "./dist/client/index.js",
-      "default": "./dist/client/index.js",
-      "development": "./src/client/index.ts"
-    },
-    "./host": {
-      "types": "./dist/host/index.d.ts",
-      "import": "./dist/host/index.js",
-      "default": "./dist/host/index.js",
-      "development": "./src/host/index.ts"
-    }
+    ".": "./src/index.ts"
   },
   "scripts": {
+    "preinstall": "node scripts/ensure-yarn-github-auth.mjs",
     "build": "tsc -p tsconfig.build.json",
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "validate": "yarn typecheck",
     "test": "vitest run",
-    "ci": "yarn build && yarn validate && yarn test",
+    "ci": "yarn validate && yarn test",
     "test:watch": "vitest",
     "start": "node --import tsx src/api/start-server.ts",
     "start:boot": "sh runtime/boot.sh",
-    "resolve:composer": "node --import tsx scripts/resolve-composer.ts"
+    "resolve:composer": "node --import tsx scripts/resolve-composer.ts",
+    "eval": "node --import tsx eval/run-eval.ts"
   },
   "dependencies": {
     "@local-hosting/composer": "portal:../composer",

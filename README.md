@@ -2,21 +2,11 @@
 
 **Repo:** [local-hosting/ai-local](https://github.com/local-hosting/ai-local)
 
-**Universal local AI base:** constrained **compose** (llama.cpp) and **map** (GLiNER), TypeScript-first, loopback-only. No geo, lockers, or app-specific runtimes — bring your own storage and product layer.
+**Local AI** (basic layer): constrained **compose** (llama.cpp) and **map** (GLiNER), TypeScript-first, loopback-only. No geo required.
 
+For place-grounded offline spatial pipelines, use **`@local-hosting/stack-runtime`**, which depends on this package.
 
 Elevation and vocab are upstream; this service accepts **IDs-only** elevated payloads.
-
-## Client vs host
-
-| Entry | Use |
-|--------|-----|
-| **`@local-hosting/ai-local`** or **`…/client`** | SDK: `compose`, `map`, `runGenerate`, wire/vocab/manifest, `loadUpstreamAiConfig` |
-| **`@local-hosting/ai-local/host`** | Gateway: `createServer`, `startServer`, route handlers, auth |
-
-Run the **host** with `yarn start` / `yarn start:boot`. Embed the **client** in any Node/TS app or call HTTP from any language.
-
-**Third-party adoption:** [docs/adoption.md](docs/adoption.md) (tiers A/B/C) · [docs/http-api.md](docs/http-api.md) · [examples/](examples/)
 
 ## Ports (loopback)
 
@@ -28,15 +18,22 @@ Run the **host** with `yarn start` / `yarn start:boot`. Embed the **client** in 
 
 ## Commands
 
-From this repo (sibling **`composer/`** under `local-hosting/`):
+From this repo (Yarn 4 via `yarnPath` in `.yarnrc.yml` — `gh auth login` or `NODE_AUTH_TOKEN` for GitHub Packages):
 
 ```bash
 yarn install
+yarn ci
+yarn start
+```
+
+Or individual scripts:
+
+```bash
 yarn typecheck && yarn test && yarn start
 node services/gliner/app.py
 yarn eval
 ```
 
-See `docs/` for elevate, wire trade, [boundary.md](docs/boundary.md), runtime boot, and [env.md](docs/env.md) (`LOCAL_AI_*` only).
+See `docs/` for elevate wrap, wire trade, ratings, adapters, runtime boot, and [env.md](docs/env.md) (`LOCAL_AI_*` only).
 
-Depends on **`@local-hosting/composer`** (languages + codecs used internally). Graph: `ai-local → composer → airframe`. Import codecs from `@local-hosting/composer` (or `@local-hosting/airframe`), not via this package’s barrel.
+Depends on **`@local-hosting/composer`** (languages + codecs used internally). Graph: `stack-runtime → ai-local → composer → frames`. Import codecs from `@local-hosting/composer` (or `@local-hosting/frames`), not via this package’s barrel.
