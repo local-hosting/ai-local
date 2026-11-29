@@ -1,6 +1,6 @@
-# @local-hosting/local-ai
+# @local-hosting/ai-local
 
-**Repo:** [local-hosting/local-ai](https://github.com/local-hosting/local-ai)
+**Repo:** [local-hosting/ai-local](https://github.com/local-hosting/ai-local)
 
 **Local AI** (basic layer): constrained **compose** (llama.cpp) and **map** (GLiNER), TypeScript-first, loopback-only. No geo required.
 
@@ -28,4 +28,4 @@ yarn eval
 
 See `docs/` for elevate wrap, wire trade, ratings, adapters, runtime boot, and [env.md](docs/env.md) (`LOCAL_AI_*` only).
 
-Depends on **`@local-hosting/composer`** (languages + codecs used internally). Graph: `local-ai → composer → airframe`. Import codecs from `@local-hosting/composer` (or `@local-hosting/airframe`), not via this package’s barrel.
+Depends on **`@local-hosting/composer`** (languages + codecs used internally). Graph: `ai-local → composer → airframe`. Import codecs from `@local-hosting/composer` (or `@local-hosting/airframe`), not via this package’s barrel.

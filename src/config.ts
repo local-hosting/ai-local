@@ -68,7 +68,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServiceConfig 
   return {
     bindHost: parseBindHost(readLocalAiEnv('BIND_HOST', env)),
     port,
-    serviceId: readLocalAiEnv('SERVICE_ID', env) || 'local-ai',
+    serviceId: readLocalAiEnv('SERVICE_ID', env) || 'ai-local',
     serviceVersion: readServiceVersion(env),
     apiKey: readLocalAiEnv('API_KEY', env),
     defaultModel: readDefaultModel(env),

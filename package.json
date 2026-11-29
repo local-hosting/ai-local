@@ -1,5 +1,5 @@
 {
-  "name": "@local-hosting/local-ai",
+  "name": "@local-hosting/ai-local",
   "packageManager": "yarn@4.18.1",
   "version": "0.1.0",
   "publishConfig": {
@@ -9,7 +9,7 @@
   "description": "Local AI: loopback map + constrained compose for many apps (no geo required).",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/local-hosting/local-ai.git"
+    "url": "git+https://github.com/local-hosting/ai-local.git"
   },
   "type": "module",
   "license": "MPL-2.0",
