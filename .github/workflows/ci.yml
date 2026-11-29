@@ -54,6 +54,12 @@ jobs:
             echo "::error::Set LOCAL_HOSTING_REPO_TOKEN (read:packages) for npm deps."
             exit 1
           fi
+      - working-directory: stack/composer
+        run: yarn install --immutable
+      - working-directory: stack/composer
+        env:
+          YARN_ENABLE_SCRIPTS: "true"
+        run: yarn build
       - working-directory: stack/ai-local
         run: yarn install --immutable
       - working-directory: stack/ai-local
