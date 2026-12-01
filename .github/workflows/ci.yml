@@ -1,4 +1,3 @@
-# Self-contained CI — Yarn 4; portal `../composer` + its stack siblings.
 name: ci
 on:
   push:
@@ -12,69 +11,15 @@ permissions:
 env:
   TOOLCHAIN_NODE: "26"
   TOOLCHAIN_YARN: "4.18.1"
-  YARN_NPM_AUTH_TOKEN: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-  NODE_AUTH_TOKEN: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-  YARN_ENABLE_SCRIPTS: "false"
 
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: stack/ai-local
-      - uses: actions/checkout@v4
-        with:
-          repository: local-hosting/composer
-          ref: main
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: stack/composer
-      - uses: actions/checkout@v4
-        with:
-          repository: local-hosting/airframe
-          ref: main
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: stack/airframe
-      - uses: actions/checkout@v4
-        with:
-          repository: local-hosting/airlink
-          ref: main
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: stack/airlink
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.TOOLCHAIN_NODE }}
-      - name: Enable Yarn
-        run: corepack enable && corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
-      - name: Require org packages token
-        env:
-          PAT: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-        run: |
-          if [ -z "${PAT}" ]; then
-            echo "::error::Set LOCAL_HOSTING_REPO_TOKEN (read:packages) for npm deps."
-            exit 1
-          fi
-      - working-directory: stack/airlink
-        run: yarn install --immutable
-      - working-directory: stack/airlink
-        env:
-          YARN_ENABLE_SCRIPTS: "true"
-        run: yarn build
-      - working-directory: stack/airframe
-        run: yarn install --immutable
-      - working-directory: stack/airframe
-        env:
-          YARN_ENABLE_SCRIPTS: "true"
-        run: yarn build
-      - working-directory: stack/composer
-        run: yarn install --immutable
-      - working-directory: stack/composer
-        env:
-          YARN_ENABLE_SCRIPTS: "true"
-        run: yarn build
-      - working-directory: stack/ai-local
-        run: yarn install --immutable
-      - working-directory: stack/ai-local
-        run: yarn ci
-        env:
-          YARN_ENABLE_SCRIPTS: "true"
+      - run: corepack enable && corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
+      - uses: westlane/foothold/.github/actions/install@0174854
+      - run: yarn ci

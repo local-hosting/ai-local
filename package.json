@@ -19,7 +19,6 @@
     "./host": "./src/host/index.ts"
   },
   "scripts": {
-    "preinstall": "node scripts/ensure-yarn-github-auth.mjs",
     "build": "tsc -p tsconfig.build.json",
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit -p tsconfig.json",
@@ -30,20 +29,22 @@
     "test:watch": "vitest",
     "start": "node --import tsx src/api/start-server.ts",
     "start:boot": "sh runtime/boot.sh",
-    "resolve:composer": "node --import tsx scripts/resolve-composer.ts"
+    "resolve:composer": "node --import tsx scripts/resolve-composer.ts",
+    "postinstall": "foothold consumer-install"
   },
   "dependencies": {
-    "@local-hosting/composer": "portal:../composer",
+    "@local-hosting/composer": "^1.0.1",
     "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@local-hosting/airframe": "portal:../airframe",
-    "@local-hosting/airlink": "portal:../airlink",
+    "@local-hosting/airframe": "^0.1.0",
+    "@local-hosting/airlink": "^0.3.0",
     "@types/node": "^22.13.10",
     "tsx": "^4.19.3",
     "typescript": "^5.8.3",
     "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.1",
+    "foothold": ">=0.0.4"
   },
   "engines": {
     "node": ">=26.0.0"

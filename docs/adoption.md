@@ -21,13 +21,7 @@ Run **`@local-hosting/ai-local` host** (Docker, `yarn start`, or your orchestrat
 
 ## Tier B — Node / TypeScript SDK (client)
 
-Install from GitHub Packages (not sibling `portal:`):
-
-```bash
-# ~/.npmrc
-@local-hosting:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=YOUR_TOKEN
-```
+Install from GitHub Packages (`foothold write` / desk scopes, or):
 
 ```bash
 yarn add @local-hosting/ai-local@^0.1.0

@@ -1,6 +1,6 @@
 # Tier B — Node SDK (GitHub Packages only)
 
-Template for third-party apps — **no** `portal:../composer` in your app.
+Template for third-party apps — install published packages (or `foothold install` with siblings).
 
 ## Registry auth
 
