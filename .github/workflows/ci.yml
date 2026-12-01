@@ -28,6 +28,10 @@ jobs:
         with:
           repository: local-hosting/airlink
           path: local-hosting/airlink
+      - uses: actions/checkout@v4
+        with:
+          repository: local-hosting/composer
+          path: local-hosting/composer
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.TOOLCHAIN_NODE }}
