@@ -25,6 +25,7 @@ Run the **host** with `yarn start` / `yarn start:boot`. Embed the **client** in 
 | Gateway | `http://127.0.0.1:8090` (`yarn start` or `yarn start:boot`) |
 | llama-server | `http://127.0.0.1:8080` (started by `runtime/start-llama.sh`) |
 | GLiNER sidecar | `http://127.0.0.1:8091` |
+| NeuronDump (optional) | `http://127.0.0.1:8092` (`yarn neurondump:web` or `LOCAL_AI_START_NEURONDUMP=1`) |
 
 ## Commands
 
@@ -35,8 +36,10 @@ yarn install
 yarn typecheck && yarn test && yarn start
 node services/gliner/app.py
 yarn eval
+# Optional GGUF inspect (same models/ weights):
+sh scripts/install-neurondump.sh && yarn neurondump:web
 ```
 
-See `docs/` for elevate, wire trade, [boundary.md](docs/boundary.md), runtime boot, and [env.md](docs/env.md) (`LOCAL_AI_*` only).
+See `docs/` for elevate, wire trade, [boundary.md](docs/boundary.md), runtime boot, [neurondump.md](docs/neurondump.md), and [env.md](docs/env.md) (`LOCAL_AI_*` only).
 
 Depends on **`@local-hosting/composer`** (languages + codecs used internally). Graph: `ai-local → composer → airframe`. Import codecs from `@local-hosting/composer` (or `@local-hosting/airframe`), not via this package’s barrel.

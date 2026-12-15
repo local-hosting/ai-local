@@ -28,6 +28,13 @@ All operational names use the **`LOCAL_AI_`** prefix.
 | `LOCAL_AI_GLINER_BASE_URL` | Mapper sidecar | `http://127.0.0.1:8091` |
 | `LOCAL_AI_GLINER_PORT` | Python GLiNER bind | `8091` |
 | `LOCAL_AI_GLINER_MODEL` | Hugging Face model id | `fastino/gliner2-base-v1` |
+| `LOCAL_AI_START_NEURONDUMP` | `1` starts NeuronDump in `boot.sh` (image/laptop) | `0` |
+| `LOCAL_AI_NEURONDUMP_PORT` | NeuronDump web UI | `8092` |
+| `LOCAL_AI_NEURONDUMP_HOST` | NeuronDump bind (`127.0.0.1` unless you tunnel/private-net) | `127.0.0.1` |
+| `LOCAL_AI_NEURONDUMP_OPEN` | `1` opens browser on web start | `0` |
+| `LOCAL_AI_NEURONDUMP_BIN` | Explicit `neurondump` path | auto (`services/neurondump/bin` or `PATH`) |
+| `LOCAL_AI_NEURONDUMP_MODELS_DIR` | GGUF scan dir (image default `/models`) | `<repo>/models` |
+| `LOCAL_AI_NEURONDUMP_VERSION` | Install script / image build release | `latest` |
 | `LOCAL_AI_COMPOSE_TIMEOUT_MS` | `/compose` timeout | `20000` |
 | `LOCAL_AI_MAP_TIMEOUT_MS` | `/map/*` timeout | `1000` |
 | `LOCAL_AI_GENERATE_TIMEOUT_MS` | `/generate` timeout | `600000` |

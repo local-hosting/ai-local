@@ -6,6 +6,7 @@
 | Wait for llama | `runtime/wait-llama.sh` |
 | Full stack | `runtime/boot.sh` or `yarn start:boot` |
 | Gateway only | `yarn start` |
+| NeuronDump (optional) | `LOCAL_AI_START_NEURONDUMP=1` in `boot.sh`, or `yarn neurondump:web` — [neurondump.md](./neurondump.md) |
 
 ## Mesh deploy
 
