@@ -8,7 +8,17 @@ RUN corepack enable && corepack prepare yarn@4.18.1 --activate
 RUN yarn install
 COPY . .
 RUN yarn build
-RUN chmod +x runtime/boot.sh runtime/start-llama.sh runtime/wait-llama.sh
+RUN chmod +x runtime/boot.sh runtime/start-llama.sh runtime/wait-llama.sh runtime/start-neurondump.sh \
+  scripts/install-neurondump.sh scripts/neurondump.sh
+# NeuronDump ships linux/amd64 release builds only (v0.1.5). Opt-in: LOCAL_AI_START_NEURONDUMP=1.
+ARG TARGETARCH
+RUN mkdir -p services/neurondump/bin \
+  && if [ "${TARGETARCH}" = "amd64" ]; then \
+       LOCAL_AI_NEURONDUMP_VERSION="${LOCAL_AI_NEURONDUMP_VERSION:-latest}" \
+         sh scripts/install-neurondump.sh; \
+     else \
+       echo "Dockerfile: skip NeuronDump binary (TARGETARCH=${TARGETARCH}, need amd64)"; \
+     fi
 
 FROM ghcr.io/ggml-org/llama.cpp:server
 
@@ -28,9 +38,13 @@ ENV LOCAL_AI_MODEL_ALIAS=qwen2.5-7b
 ENV LOCAL_AI_CTX_SIZE=8192
 ENV LOCAL_AI_N_PARALLEL=1
 ENV LOCAL_AI_WEIGHTS_MODE=mmap
+ENV LOCAL_AI_START_NEURONDUMP=0
+ENV LOCAL_AI_NEURONDUMP_HOST=127.0.0.1
+ENV LOCAL_AI_NEURONDUMP_PORT=8092
+ENV LOCAL_AI_NEURONDUMP_MODELS_DIR=/models
 
 WORKDIR /app/ai-local
-EXPOSE 11434
+EXPOSE 11434 8092
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=1200s --retries=5 \
   CMD curl -fsS "http://127.0.0.1:${PORT}/health" >/dev/null || exit 1

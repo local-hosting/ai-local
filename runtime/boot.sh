@@ -3,12 +3,31 @@ set -eu
 
 ROOT="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
 START_LLAMA="${LOCAL_AI_START_LLAMA:-1}"
+START_NEURONDUMP="${LOCAL_AI_START_NEURONDUMP:-0}"
+llama_pid=""
+neurondump_pid=""
+
+cleanup() {
+  if [ -n "$neurondump_pid" ]; then
+    kill "$neurondump_pid" 2>/dev/null || true
+  fi
+  if [ -n "$llama_pid" ]; then
+    kill "$llama_pid" 2>/dev/null || true
+  fi
+}
+trap cleanup EXIT INT TERM
 
 if [ "$START_LLAMA" = "1" ]; then
   /bin/sh "$ROOT/runtime/start-llama.sh" &
   llama_pid=$!
-  trap 'kill "$llama_pid" 2>/dev/null || true' EXIT INT TERM
   /bin/sh "$ROOT/runtime/wait-llama.sh"
+fi
+
+# Optional GGUF inspect UI (off by default — set LOCAL_AI_START_NEURONDUMP=1).
+# Sidecar exit must not block the gateway.
+if [ "$START_NEURONDUMP" = "1" ]; then
+  /bin/sh "$ROOT/runtime/start-neurondump.sh" &
+  neurondump_pid=$!
 fi
 
 export LOCAL_AI_BOOT_MODE="${LOCAL_AI_BOOT_MODE:-full}"
