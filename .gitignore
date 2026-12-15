@@ -2,6 +2,7 @@ node_modules/
 dist/
 .venv/
 services/gliner/.venv/
+services/neurondump/bin/
 __pycache__/
 *.gguf
 .yarn/*

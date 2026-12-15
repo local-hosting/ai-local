@@ -9,8 +9,10 @@ python3 -m venv services/gliner/.venv || true
 # shellcheck disable=SC1091
 source services/gliner/.venv/bin/activate 2>/dev/null || true
 pip install -r services/gliner/requirements.txt 2>/dev/null || true
+sh scripts/install-neurondump.sh 2>/dev/null || true
 
 node eval/generate-samples.mjs
 echo "Download GGUF files listed in models/MANIFEST.json (TODO JM URLs)"
 echo "Start: llama-server, python services/gliner/app.py, yarn start"
+echo "Optional GGUF inspect: yarn neurondump:web  (docs/neurondump.md)"
 echo "Health: curl -s http://127.0.0.1:8090/health"

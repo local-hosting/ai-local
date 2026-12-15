@@ -49,7 +49,10 @@
     "test:watch": "vitest",
     "start": "node --import tsx src/api/start-server.ts",
     "start:boot": "sh runtime/boot.sh",
-    "resolve:composer": "node --import tsx scripts/resolve-composer.ts"
+    "resolve:composer": "node --import tsx scripts/resolve-composer.ts",
+    "neurondump:install": "sh scripts/install-neurondump.sh",
+    "neurondump:list": "sh scripts/neurondump.sh list",
+    "neurondump:web": "sh runtime/start-neurondump.sh"
   },
   "dependencies": {
     "@local-hosting/composer": "portal:../composer",

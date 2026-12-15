@@ -9,5 +9,7 @@ python3 -m venv services/gliner/.venv
 # shellcheck disable=SC1091
 source services/gliner/.venv/bin/activate
 pip install -r services/gliner/requirements.txt 2>/dev/null || true
+sh scripts/install-neurondump.sh 2>/dev/null || true
 node eval/generate-samples.mjs
 echo "After models on disk: LOCAL_AI_ENFORCE_MANIFEST=1 yarn start"
+echo "Optional GGUF inspect: yarn neurondump:web"
